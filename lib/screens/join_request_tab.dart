@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../core/club_api.dart';
+import '../core/cloud_sync.dart';
 import '../core/notifications.dart';
 import '../core/store.dart';
 import '../core/theme.dart';
@@ -14,11 +15,13 @@ import '../widgets/search_picker.dart';
 class JoinRequestTab extends StatefulWidget {
   final MemberStore store;
   final VoidCallback onSwitchToLogin;
+  final bool createAccount;
 
   const JoinRequestTab({
     super.key,
     required this.store,
     required this.onSwitchToLogin,
+    this.createAccount = false,
   });
 
   @override
@@ -37,6 +40,7 @@ class _JoinRequestTabState extends State<JoinRequestTab> {
   final _regCtrl = TextEditingController();
   final _passCtrl = TextEditingController();
   final _motivationCtrl = TextEditingController();
+  final _interestsCtrl = TextEditingController();
 
   String _branch = kBranches.first;
   String _specialization = kCommonTrunkProgram;
@@ -52,7 +56,7 @@ class _JoinRequestTabState extends State<JoinRequestTab> {
   @override
   void initState() {
     super.initState();
-    _checkSavedRequest();
+    if (widget.createAccount) { _checkingStatus = false; } else { _checkSavedRequest(); }
   }
 
   @override
@@ -64,6 +68,7 @@ class _JoinRequestTabState extends State<JoinRequestTab> {
     _regCtrl.dispose();
     _passCtrl.dispose();
     _motivationCtrl.dispose();
+    _interestsCtrl.dispose();
     super.dispose();
   }
 
@@ -126,8 +131,19 @@ class _JoinRequestTabState extends State<JoinRequestTab> {
         regNumber: _regCtrl.text.trim(),
         password: _passCtrl.text,
         motivation: _motivationCtrl.text.trim(),
+        interests: _interestsCtrl.text.trim(),
+        createAccount: widget.createAccount,
         photoBase64: _photoBase64,
       );
+      if (widget.createAccount) {
+        final synced = await CloudSync.syncNow(widget.store);
+        if (!synced) throw StateError('تم إنشاء الحساب، لكن تعذّر تحميله. يمكنك تسجيل الدخول لاحقاً');
+        final error = await widget.store.login(_regCtrl.text, _passCtrl.text);
+        if (error != null) throw StateError(error);
+        if (!mounted) return;
+        Navigator.of(context).pushNamedAndRemoveUntil('/gate', (_) => false);
+        return;
+      }
       await _checkSavedRequest();
       if (!mounted) return;
       setState(() => _submitting = false);
@@ -186,12 +202,12 @@ class _JoinRequestTabState extends State<JoinRequestTab> {
             child: const Icon(Icons.how_to_reg_rounded, color: AppColors.plum, size: 22),
           ),
           const SizedBox(width: 10),
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'طلب الانضمام للنادي',
+                  widget.createAccount ? 'إنشاء حساب' : 'طلب الانضمام للنادي',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 16,
@@ -199,7 +215,7 @@ class _JoinRequestTabState extends State<JoinRequestTab> {
                   ),
                 ),
                 Text(
-                  'سيصلك إشعار مباشر على هذا الجهاز فور قرار القائد',
+                  widget.createAccount ? 'أكمل بياناتك واهتماماتك لإنشاء حسابك' : 'سيصلك إشعار مباشر على هذا الجهاز فور قرار القائد',
                   style: TextStyle(color: AppColors.goldSoft, fontSize: 10.5),
                 ),
               ],
@@ -344,7 +360,7 @@ class _JoinRequestTabState extends State<JoinRequestTab> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('تظهر في بطاقة العضوية بعد القبول',
+                        Text(widget.createAccount ? 'تظهر في بطاقة عضويتك' : 'تظهر في بطاقة العضوية بعد القبول',
                             style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
                         const SizedBox(height: 5),
                         OutlinedButton.icon(
@@ -510,7 +526,7 @@ class _JoinRequestTabState extends State<JoinRequestTab> {
                     controller: _passCtrl,
                     obscureText: _obscure,
                     decoration: InputDecoration(
-                      labelText: 'كلمة المرور المقترحة *',
+                      labelText: 'كلمة المرور *',
                       prefixIcon: const Icon(Icons.lock_outline, color: AppColors.purple, size: 19),
                       suffixIcon: IconButton(
                         icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
@@ -522,6 +538,12 @@ class _JoinRequestTabState extends State<JoinRequestTab> {
                         (v == null || v.length < 4) ? 'كلمة المرور 4 أحرف على الأقل' : null,
                   ),
                   const SizedBox(height: 10),
+                  if (widget.createAccount) ...[
+                    TextFormField(controller: _interestsCtrl, maxLines: 2,
+                      decoration: const InputDecoration(labelText: 'ما اهتماماتك ومجالاتك المفضلة؟ *', hintText: 'مثلاً: الاقتصاد، ريادة الأعمال، التسويق'),
+                      validator: (v) => (v == null || v.trim().isEmpty) ? 'اكتب اهتماماتك' : null),
+                    const SizedBox(height: 10),
+                  ],
                   TextFormField(
                     controller: _motivationCtrl,
                     maxLines: 3,
@@ -546,7 +568,7 @@ class _JoinRequestTabState extends State<JoinRequestTab> {
           ],
           const SizedBox(height: 14),
           PrimaryButton(
-            label: _submitting ? 'جاري الإرسال...' : 'إرسال طلب الانضمام',
+            label: _submitting ? 'جاري الإرسال...' : (widget.createAccount ? 'إنشاء الحساب' : 'إرسال طلب الانضمام'),
             icon: Icons.send_rounded,
             gold: true,
             loading: _submitting,

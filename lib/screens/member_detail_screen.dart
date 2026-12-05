@@ -51,6 +51,8 @@ class MemberDetailScreen extends StatelessWidget {
           _InfoRow(icon: Icons.calendar_month_outlined, label: 'السنة الجامعية', value: member.year),
           _InfoRow(icon: Icons.phone_outlined, label: 'الهاتف', value: member.phone.isEmpty ? '—' : member.phone),
           _InfoRow(icon: Icons.mail_outline, label: 'البريد الإلكتروني', value: member.email.isEmpty ? '—' : member.email),
+          if (member.interests.isNotEmpty) _InfoRow(icon: Icons.interests_outlined, label: 'الاهتمامات', value: member.interests),
+          if (member.motivation.isNotEmpty) _InfoRow(icon: Icons.lightbulb_outline, label: 'الدافع والمهارات', value: member.motivation),
           _InfoRow(icon: Icons.workspace_premium_outlined, label: 'الصفة', value: member.role),
           _InfoRow(icon: Icons.event_available_outlined, label: 'تاريخ الانضمام', value: member.joinedLabel),
         ],

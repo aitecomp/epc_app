@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -15,6 +16,7 @@ import 'screens/guest_shell.dart';
 import 'screens/leader_shell.dart';
 import 'screens/activity_detail_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/welcome_screen.dart';
 import 'screens/member_shell.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -149,7 +151,7 @@ class _RootGateState extends State<RootGate> with WidgetsBindingObserver {
       if (_store.isGuestSession) {
         return GuestShell(store: _store, onExitGuest: () => _store.exitGuestMode());
       }
-      return const LoginScreen();
+      return kIsWeb ? WelcomeScreen(store: _store) : const LoginScreen();
     }
     if (_store.isLeaderSession) {
       return LeaderShell(store: _store, onLogout: _logout);

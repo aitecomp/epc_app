@@ -168,6 +168,8 @@ class Member {
   String email;
   String role;
   String photoBase64;
+  String interests;
+  String motivation;
   DateTime joinedAt;
   DateTime updatedAt;
 
@@ -185,6 +187,8 @@ class Member {
     this.email = '',
     this.role = 'عضو',
     this.photoBase64 = '',
+    this.interests = '',
+    this.motivation = '',
     DateTime? joinedAt,
     DateTime? updatedAt,
   })  : branch = branch ?? branchOfProgram(specialization),
@@ -224,6 +228,8 @@ class Member {
         'email': email,
         'role': role,
         'photo': photoBase64,
+        'interests': interests,
+        'motivation': motivation,
         'joinedAt': joinedAt.toIso8601String(),
         'updatedAt': updatedAt.toIso8601String(),
       };
@@ -244,6 +250,8 @@ class Member {
         email: (json['email'] ?? '').toString(),
         role: (json['role'] ?? 'عضو').toString(),
         photoBase64: (json['photo'] ?? '').toString(),
+        interests: (json['interests'] ?? '').toString(),
+        motivation: (json['motivation'] ?? '').toString(),
         joinedAt: DateTime.tryParse((json['joinedAt'] ?? '').toString()) ?? DateTime.now(),
         updatedAt: DateTime.tryParse((json['updatedAt'] ?? '').toString()) ??
             DateTime.tryParse((json['joinedAt'] ?? '').toString()) ??

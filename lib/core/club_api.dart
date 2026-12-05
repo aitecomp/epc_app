@@ -493,6 +493,8 @@ class ClubApi {
     required String regNumber,
     required String password,
     required String motivation,
+    String interests = '',
+    bool createAccount = false,
     String photoBase64 = '',
   }) async {
     if (!CloudSync.enabled) throw StateError('المزامنة السحابية غير مفعّلة');
@@ -500,7 +502,7 @@ class ClubApi {
     final fcmToken = await PushNotifications.getDeviceToken();
     final res = _parse(await http
         .post(
-          _uri('/join-requests'),
+          _uri(createAccount ? '/register' : '/join-requests'),
           headers: {...h, 'content-type': 'application/json'},
           body: jsonEncode({
             'firstName': firstName,
@@ -514,11 +516,13 @@ class ClubApi {
             'regNumber': regNumber,
             'password': password,
             'motivation': motivation,
+            'interests': interests,
             'photo': photoBase64,
             'fcmToken': fcmToken,
           }),
         )
         .timeout(const Duration(seconds: 30))) as Map;
+    if (createAccount) return (res['memberId'] ?? '').toString();
     final id = (res['request'] as Map)['id'].toString();
     await saveJoinRequestId(id);
     return id;

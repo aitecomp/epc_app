@@ -224,7 +224,7 @@ jobs:
         run: flutter pub get
 
       - name: Test activity synchronization
-        run: flutter test test/activities_test.dart test/activity_empty_ui_test.dart test/chat_member_profile_test.dart test/photo_cache_test.dart
+        run: flutter test test/activities_test.dart test/activity_empty_ui_test.dart test/chat_member_profile_test.dart test/photo_cache_test.dart test/welcome_screen_test.dart
 
       - name: Build signed APK (universal)
         run: |
@@ -297,7 +297,7 @@ jobs:
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then echo "::notice::تخطي الرفع إلى R2"; exit 0; fi
-          for pair in "out/EPC-Club-${VER}-arm64.apk:epc-arm64.apk" "out/EPC-Club-${VER}-universal.apk:epc-universal.apk"; do
+          for pair in "out/EPC-Club-${VER}-compatible.apk:epc-arm64.apk" "out/EPC-Club-${VER}-universal.apk:epc-universal.apk"; do
             SRC="${pair%%:*}"; DST="${pair##*:}"
             curl -sS -X PUT \
               "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/r2/buckets/epc-club-data/objects/$DST" \
@@ -315,16 +315,16 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.20.0
-          name: EPC App v1.20.0 — بوابة الضيوف ونشاطات النادي والأفكار
+          tag_name: v1.21.0
+          name: EPC App v1.21.0 — بوابة الضيوف ونشاطات النادي والأفكار
           body: |
             ## نادي رواد الاقتصاد — Economics Pioneers Club
-            ### الإصدار 1.20.0 — بوابة الضيوف، نشاطات النادي المصورة، طلبات الانضمام، والأفكار بالتصويت
+            ### الإصدار 1.21.0 — بوابة الضيوف، نشاطات النادي المصورة، طلبات الانضمام، والأفكار بالتصويت
 
             إطلاق وضع الضيوف، معرض نشاطات النادي (صور وفيديو بإعجاب وتعليق ومشاركة)، نموذج طلب الانضمام مع إشعار البريد عند القبول/الرفض، وقسم الأفكار والمشاريع بالتصويت للأعضاء.
 
-            - [تنزيل النسخة المتوافقة مع الإصدار البديل 1.8.1](https://github.com/aitecomp/epc_app/releases/download/v1.20.0/EPC-Club-1.20.0-compatible.apk)
-            - [تنزيل APK الشامل](https://github.com/aitecomp/epc_app/releases/download/v1.20.0/EPC-Club-1.20.0-universal.apk)
+            - [تنزيل النسخة المتوافقة مع الإصدار البديل 1.8.1](https://github.com/aitecomp/epc_app/releases/download/v1.21.0/EPC-Club-1.21.0-compatible.apk)
+            - [تنزيل APK الشامل](https://github.com/aitecomp/epc_app/releases/download/v1.21.0/EPC-Club-1.21.0-universal.apk)
             - [تطبيق الويب](https://epc-club.pages.dev)
 
           files: |

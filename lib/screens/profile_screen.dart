@@ -204,6 +204,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     const Divider(height: 20),
                     _row(Icons.phone_outlined, 'الهاتف', m.phone.isEmpty ? '—' : m.phone),
                     _row(Icons.mail_outline, 'البريد', m.email.isEmpty ? '—' : m.email),
+                    if (m.interests.isNotEmpty) _row(Icons.interests_outlined, 'الاهتمامات', m.interests),
                     _row(Icons.event_available_outlined, 'تاريخ الانضمام', m.joinedLabel,
                         last: true),
                   ],

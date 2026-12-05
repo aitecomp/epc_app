@@ -82,3 +82,12 @@ const mp=(await multiPostRes.json()).post;
 assert.equal(mp.mediaItems.length,2);
 assert.equal((await worker.fetch(new Request(mp.mediaItems[1].url),env)).status,200);
 console.log('All v1.20.0 Worker tests passed');
+
+// Self-registration creates a real member exactly once and preserves survey data.
+const registration = {firstName:'نور', lastName:'أحمد', phone:'0550000000', regNumber:'23456789', password:'pass123', branch:'كلية العلوم', specialization:'اقتصاد', level:'L1', interests:'ريادة الأعمال', motivation:'التعلم'};
+const signUp = await guestReq('/register','POST',JSON.stringify(registration),{'content-type':'application/json'});
+assert.equal(signUp.status,200);
+const savedMembers=(await (await bucket.get('members.json')).json()).members;
+assert.equal(savedMembers.find(m=>m.regNumber==='23456789').interests,'ريادة الأعمال');
+assert.equal((await guestReq('/register','POST',JSON.stringify(registration),{'content-type':'application/json'})).status,409);
+assert.equal((await guestReq('/register','POST',JSON.stringify({...registration,regNumber:'leader'}),{'content-type':'application/json'})).status,409);

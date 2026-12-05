@@ -5,21 +5,21 @@ import 'package:flutter/services.dart';
 
 /// ── هوية نادي رواد الاقتصاد (تصميم زجاجي خفيف ومتناسق) ──────────────────
 class AppColors {
-  static const ink = Color(0xFF0F1D2E);
-  static const plum = Color(0xFF0B1C30);
-  static const purple = Color(0xFF173452);
-  static const violet = Color(0xFF2E5073);
-  static const gold = Color(0xFFC29552);
-  static const goldSoft = Color(0xFFEDD6A5);
-  static const cream = Color(0xFFF3F6FA);
-  static const muted = Color(0xFF64748B);
-  static const line = Color(0xFFE2E8F0);
-  static const softViolet = Color(0xFFEEF3F8);
+  static const ink = Color(0xFF101D30);
+  static const plum = Color(0xFF07172A);
+  static const purple = Color(0xFF18334D);
+  static const violet = Color(0xFF375A72);
+  static const gold = Color(0xFFB38A50);
+  static const goldSoft = Color(0xFFEAD3A1);
+  static const cream = Color(0xFFF9F8F5);
+  static const muted = Color(0xFF687481);
+  static const line = Color(0xFFE5E5DF);
+  static const softViolet = Color(0xFFF1F3F1);
 
   static const headerGradient = LinearGradient(
     begin: Alignment.topRight,
     end: Alignment.bottomLeft,
-    colors: [Color(0xFF0C1E33), Color(0xFF16324F), Color(0xFF24496D)],
+    colors: [Color(0xFF08172A), Color(0xFF142D44), Color(0xFF213F55)],
   );
 
   static const goldGradient = LinearGradient(
@@ -33,7 +33,7 @@ class AppTheme {
   static ThemeData build() {
     final base = ThemeData(
       useMaterial3: true,
-      fontFamily: 'Tajawal',
+      fontFamily: 'Amiri',
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.purple,
         primary: AppColors.purple,
@@ -47,7 +47,7 @@ class AppTheme {
       textTheme: base.textTheme.apply(
         bodyColor: AppColors.ink,
         displayColor: AppColors.ink,
-        fontFamily: 'Tajawal',
+        fontFamily: 'Amiri',
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -77,7 +77,7 @@ class AppTheme {
         backgroundColor: AppColors.ink,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        contentTextStyle: const TextStyle(fontFamily: 'Tajawal', fontSize: 13),
+        contentTextStyle: const TextStyle(fontFamily: 'Amiri', fontSize: 13),
       ),
       dividerTheme: const DividerThemeData(color: AppColors.line, thickness: 1),
     );

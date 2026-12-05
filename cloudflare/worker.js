@@ -527,6 +527,33 @@ async function feedHandler(request, env, url) {
 }
 
 // ── 2) طلبات الانضمام للنادي + إشعار فوري موجه لصاحب الطلب فقط ───────────
+// Self-registration: atomic member insertion preserves concurrent sync updates.
+async function registerMember(request, env) {
+  let d; try { d = await request.json(); } catch (_) { return json({error:'invalid json'}, 400); }
+  const field = (x,n) => String(x || '').trim().slice(0,n);
+  const firstName=field(d.firstName,60), lastName=field(d.lastName,60),
+    regNumber=field(d.regNumber,40), password=String(d.password || '').slice(0,60), phone=field(d.phone,40);
+  if (!firstName || !lastName || !phone || !regNumber || password.length < 4 || !field(d.interests,1500))
+    return json({error:'يرجى تعبئة الحقول المطلوبة والاهتمامات'},400);
+  if (env.CHAT_LEADER_REG && safeEqual(regNumber, atob(env.CHAT_LEADER_REG))) return json({error:'رقم التسجيل غير متاح'},409);
+  const now = new Date().toISOString();
+  const member = {id:`m_${Date.now()}_${crypto.randomUUID().slice(0,8)}`, firstName,lastName,regNumber,password,phone,
+    email:field(d.email,120), branch:field(d.branch,120), specialization:field(d.specialization,120),
+    level:field(d.level,60),year:field(d.year,20)||'2026/2027',role:'عضو',
+    interests:field(d.interests,1500),motivation:field(d.motivation,1500),
+    photo:typeof d.photo==='string' && d.photo.length < 1500000 ? d.photo : '',joinedAt:now,updatedAt:now};
+  for (let attempt=0;attempt<8;attempt++) {
+    const prior=await env.EPC_BUCKET.get('members.json');
+    const old=prior ? await prior.json() : {members:[],deleted:[],activities:[],deletedActivities:[]};
+    if ((old.members || []).some(m=>m.regNumber===regNumber)) return json({error:'رقم التسجيل مسجّل بالفعل'},409);
+    const merged=mergeSnapshots(old,{members:[member]});
+    const result=await env.EPC_BUCKET.put('members.json',JSON.stringify(merged),{
+      onlyIf:prior?{etagMatches:prior.etag}:{etagDoesNotMatch:'*'},httpMetadata:{contentType:'application/json; charset=utf-8'}});
+    if (result) return json({ok:true,memberId:member.id});
+  }
+  return json({error:'تعذر إنشاء الحساب، حاول مجدداً'},409);
+}
+
 async function joinRequestsHandler(request, env, url, ctx) {
   const path = url.pathname;
 
@@ -1043,6 +1070,7 @@ export default {
       return json({ ok: true, id });
     }
 
+    if (path === '/register' && request.method === 'POST') return registerMember(request, env);
     if (path.startsWith('/chat/')) return chatHandler(request, env, url, ctx);
     if (path.startsWith('/feed/')) return feedHandler(request, env, url);
     if (path === '/join-requests' || path.startsWith('/join-requests/')) return joinRequestsHandler(request, env, url, ctx);

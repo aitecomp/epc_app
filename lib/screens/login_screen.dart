@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../core/store.dart';
+import '../core/cloud_sync.dart';
 import '../core/theme.dart';
+import 'join_request_tab.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -31,6 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!_formKey.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
     setState(() => _loading = true);
+    if (CloudSync.enabled) await CloudSync.syncNow(MemberStore.instance);
     final error = await MemberStore.instance.login(_regCtrl.text, _passCtrl.text);
     if (!mounted) return;
     setState(() => _loading = false);
@@ -69,6 +72,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         FadeSlideIn(delayMs: 90, child: _form()),
                         const SizedBox(height: 16),
                         FadeSlideIn(delayMs: 170, child: _guestPortalCard()),
+                        const SizedBox(height: 12),
+                        OutlinedButton.icon(
+                          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => Scaffold(
+                            appBar: AppBar(title: const Text('إنشاء حساب')),
+                            body: SafeArea(child: JoinRequestTab(store: MemberStore.instance, createAccount: true, onSwitchToLogin: () => Navigator.pop(context))),
+                          ))),
+                          style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: AppColors.goldSoft)),
+                          icon: const Icon(Icons.person_add_alt_1), label: const Text('إنشاء حساب وملء الاستبيان')),
                         const SizedBox(height: 16),
                         Text(
                           '© 2026 نادي رواد الاقتصاد — EPC',

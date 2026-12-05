@@ -96,6 +96,8 @@ class _MemberFormScreenState extends State<MemberFormScreen> {
 
     final member = Member(
       id: widget.member?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
+      interests: widget.member?.interests ?? '',
+      motivation: widget.member?.motivation ?? '',
       firstName: _first.text.trim(),
       lastName: _last.text.trim(),
       specialization: _specialization,
