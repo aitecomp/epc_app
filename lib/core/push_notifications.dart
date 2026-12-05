@@ -40,6 +40,8 @@ class PushNotifications {
   static Future<String> getDeviceToken() async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return '';
     try {
+      // Current plugin retains getToken for obtaining the current registration token.
+      // ignore: deprecated_member_use
       return (await FirebaseMessaging.instance.getToken()) ?? '';
     } catch (_) {
       return '';

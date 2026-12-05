@@ -790,8 +790,9 @@ class MemberStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool regExists(String reg, {String? ignoreId}) =>
-      _members.any((m) => m.regNumber == reg.trim() && m.id != ignoreId) || reg.trim() == leaderReg;
+  bool regExists(String reg, {String? ignoreId, bool editingLeader = false}) =>
+      _members.any((m) => m.regNumber == reg.trim() && m.id != ignoreId) ||
+      (!editingLeader && reg.trim() == leaderReg);
 
   Future<void> saveMember(Member member) async {
     member.updatedAt = DateTime.now();

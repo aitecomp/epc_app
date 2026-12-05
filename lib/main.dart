@@ -47,22 +47,35 @@ void main() async {
     systemNavigationBarContrastEnforced: false,
   ));
 
-  await MemberStore.instance.init();
-  // إشعارات النشاطات (فوري عند النشر + منبّه في الوقت المحدّد)
-  await Notifications.init();
+  // عرض الواجهة فوراً؛ لا ننتظر الشبكة أو صلاحيات الإشعارات قبل أول إطار.
   Notifications.onActivityTap = (id) { unawaited(openActivity(id)); };
-  unawaited(PushNotifications.init());
-
   runApp(const EpcApp());
-  final launchId = Notifications.launchActivityId;
-  if (launchId != null && launchId.isNotEmpty) {
-    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(openActivity(launchId)));
+  unawaited(_initializeServices());
+}
+
+final ValueNotifier<bool> startupFailed = ValueNotifier(false);
+bool _initializing = false;
+Future<void> _initializeServices() async {
+  if (_initializing) return;
+  _initializing = true;
+  startupFailed.value = false;
+  try {
+    await MemberStore.instance.init().timeout(const Duration(seconds: 10));
+    unawaited(Notifications.init().timeout(const Duration(seconds: 12)).then((_) {
+      final launchId = Notifications.launchActivityId;
+      if (launchId != null && launchId.isNotEmpty) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(openActivity(launchId)));
+      }
+    }).catchError((Object e) { debugPrint('Notifications initialization: $e'); }));
+    unawaited(PushNotifications.init());
+    if (CloudSync.enabled) unawaited(CloudSync.syncNow(MemberStore.instance));
+    startBackgroundSync();
+  } catch (e) {
+    debugPrint('Startup initialization: $e');
+    startupFailed.value = true;
+  } finally {
+    _initializing = false;
   }
-  // مزامنة سحابية في الخلفية (Cloudflare R2)
-  if (CloudSync.enabled) {
-    CloudSync.syncNow(MemberStore.instance);
-  }
-  startBackgroundSync();
 }
 
 /// مزامنة دورية خفيفة كل دقيقة (تحديث النشاطات والإشعارات)
@@ -144,7 +157,15 @@ class _RootGateState extends State<RootGate> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     if (!_store.ready) {
-      return const _SplashScreen();
+      return ValueListenableBuilder<bool>(
+        valueListenable: startupFailed,
+        builder: (context, failed, _) => failed
+          ? Scaffold(body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+              const Text('تعذّر فتح البيانات المحلية.'),
+              TextButton(onPressed: _initializeServices, child: const Text('إعادة المحاولة')),
+            ])))
+          : const _SplashScreen(),
+      );
     }
     final reg = _store.sessionReg;
     if (reg == null) {

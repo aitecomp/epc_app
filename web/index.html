@@ -42,6 +42,8 @@
     #epc-splash h1 { color: #101D30; font-size: 20px; margin: 18px 0 4px; font-weight: 700; }
     #epc-splash p { color: #B68A49; font-size: 10px; letter-spacing: 2px; margin: 0; direction: ltr; }
     .epc-loader { margin-top: 22px; width: 30px; height: 30px; border: 3px solid rgba(182,138,73,.22); border-top-color: #B68A49; border-radius: 50%; animation: epcspin .9s linear infinite; }
+    #epc-retry { display: none; text-align: center; margin: 20px 24px; color: #101D30; max-width: 340px; }
+    #epc-retry button { background: #10283e; color: white; border: 0; border-radius: 12px; padding: 10px 20px; font: inherit; cursor: pointer; }
     @keyframes epcspin { to { transform: rotate(360deg); } }
   </style>
 </head>
@@ -51,10 +53,16 @@
     <h1>نادي رواد الاقتصاد</h1>
     <p>ECONOMICS PIONEERS CLUB</p>
     <div class="epc-loader"></div>
+    <div id="epc-retry" role="status">استغرق تحميل الموقع وقتاً أطول من المتوقع. تحقق من الاتصال وحاول مجدداً.<br><button onclick="location.reload()">إعادة المحاولة</button></div>
   </div>
   <script src="flutter_bootstrap.js" async></script>
   <script>
+    var epcWait = setTimeout(function () {
+      var retry = document.getElementById('epc-retry');
+      if (retry) retry.style.display = 'block';
+    }, 15000);
     window.addEventListener('flutter-first-frame', function () {
+      clearTimeout(epcWait);
       var s = document.getElementById('epc-splash');
       if (s) { s.style.opacity = '0'; setTimeout(function () { s.remove(); }, 480); }
     });

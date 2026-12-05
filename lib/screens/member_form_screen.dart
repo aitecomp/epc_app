@@ -88,7 +88,7 @@ class _MemberFormScreenState extends State<MemberFormScreen> {
     setState(() => _saving = true);
 
     final reg = _reg.text.trim();
-    if (MemberStore.instance.regExists(reg, ignoreId: widget.member?.id)) {
+    if (MemberStore.instance.regExists(reg, ignoreId: widget.member?.id, editingLeader: widget.leaderMode)) {
       setState(() => _saving = false);
       toast(context, 'رقم التسجيل « $reg » مستعمل مسبقاً', error: true);
       return;

@@ -53,7 +53,6 @@ class _ChatScreenState extends State<ChatScreen> {
       unawaited(refresh());
     }
   }
-  @override
   void _onTextChanged() {
     final next = matchMentionCandidates(widget.store, text.text, text.selection.baseOffset);
     if (next.length != mentionSuggestions.length || (next.isNotEmpty && mentionSuggestions.isNotEmpty && next.first.id != mentionSuggestions.first.id)) {

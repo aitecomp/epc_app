@@ -9,7 +9,7 @@ void main() {
     await MemberStore.instance.init();
     await tester.pumpWidget(const EpcApp());
     await tester.pumpAndSettle();
-    expect(find.text('تسجيل الدخول'), findsWidgets);
+    expect(find.text('دخول الأعضاء'), findsWidgets);
     expect(find.text('نادي رواد الاقتصاد'), findsWidgets);
   });
 }
