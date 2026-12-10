@@ -1017,6 +1017,15 @@ export default {
       return new Response(html, { status: 200, headers: { ...SECURITY_HEADERS, 'content-type': 'text/html; charset=utf-8' } });
     }
 
+    if (path === '/app.aab' && request.method === 'GET') {
+      const object = await env.EPC_BUCKET.get('epc-playstore.aab');
+      if (!object) return json({error:'aab not uploaded yet'},404);
+      const headers = new Headers({'content-type':'application/octet-stream',
+        'content-disposition':'attachment; filename="EPC-Club-PlayStore.aab"', 'cache-control':'no-store', 'Access-Control-Allow-Origin':'*'});
+      if (object.size) headers.set('content-length', String(object.size));
+      return new Response(object.body,{headers});
+    }
+
     if (path === '/app' || path === '/app.apk') {
       const object = (await env.EPC_BUCKET.get('epc-arm64.apk')) ||
         (await env.EPC_BUCKET.get('epc-universal.apk'));

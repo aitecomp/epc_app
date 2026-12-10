@@ -209,8 +209,6 @@ class _MemberFormScreenState extends State<MemberFormScreen> {
                         final faculty = branchOfProgram(picked);
                         if (kFaculties.containsKey(faculty) && faculty != kOtherFaculty) {
                           _branch = faculty;
-                        } else {
-                          _branch = kOtherFaculty;
                         }
                       });
                     },

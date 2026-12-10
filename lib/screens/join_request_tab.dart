@@ -463,11 +463,13 @@ class _JoinRequestTabState extends State<JoinRequestTab> {
                         title: 'اختر التخصص',
                         search: searchPrograms,
                         current: _specialization,
+                        allowCustom: true,
                       );
                       if (picked == null) return;
                       setState(() {
                         _specialization = picked;
-                        _branch = branchOfProgram(picked);
+                        final faculty = branchOfProgram(picked);
+                        if (faculty != kOtherFaculty) _branch = faculty;
                       });
                     },
                   ),
