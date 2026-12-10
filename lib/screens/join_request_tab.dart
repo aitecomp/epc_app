@@ -475,13 +475,14 @@ class _JoinRequestTabState extends State<JoinRequestTab> {
                   ),
                   const SizedBox(height: 10),
                   DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: _level,
                     decoration: const InputDecoration(
                       labelText: 'المستوى الدراسي',
                       prefixIcon: Icon(Icons.stairs_outlined, color: AppColors.purple, size: 19),
                     ),
                     items: kLevels
-                        .map((l) => DropdownMenuItem(value: l, child: Text(l, style: const TextStyle(fontSize: 13))))
+                        .map((l) => DropdownMenuItem(value: l, child: Text(l, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13))))
                         .toList(),
                     onChanged: (v) {
                       if (v != null) setState(() => _level = v);

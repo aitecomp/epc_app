@@ -441,7 +441,7 @@ class _MemberFormScreenState extends State<MemberFormScreen> {
           icon: const Icon(Icons.expand_more, color: AppColors.purple),
           style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.ink, fontSize: 14),
           decoration: InputDecoration(prefixIcon: Icon(icon, size: 19, color: AppColors.purple)),
-          items: items.map((e) => DropdownMenuItem<String>(value: e, child: Text(e))).toList(),
+          items: items.map((e) => DropdownMenuItem<String>(value: e, child: Text(e, maxLines: 1, overflow: TextOverflow.ellipsis))).toList(),
           onChanged: (v) {
             if (v != null) onChanged(v);
           },
