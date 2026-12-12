@@ -1026,6 +1026,15 @@ export default {
       return new Response(object.body,{headers});
     }
 
+    if (path === '/play.apk' && request.method === 'GET') {
+      const object = await env.EPC_BUCKET.get('epc-universal.apk');
+      if (!object) return json({error:'apk not uploaded yet'},404);
+      const headers = new Headers({'content-type':'application/vnd.android.package-archive',
+        'content-disposition':'attachment; filename="EPC-Club-Play.apk"', 'cache-control':'no-store', 'Access-Control-Allow-Origin':'*'});
+      if (object.size) headers.set('content-length', String(object.size));
+      return new Response(object.body,{headers});
+    }
+
     if (path === '/app' || path === '/app.apk') {
       const object = (await env.EPC_BUCKET.get('epc-arm64.apk')) ||
         (await env.EPC_BUCKET.get('epc-universal.apk'));

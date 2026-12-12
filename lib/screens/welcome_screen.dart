@@ -34,19 +34,19 @@ class WelcomeScreen extends StatelessWidget {
               ])),
               TextButton(onPressed: () => _login(context), child: const Text('تسجيل الدخول')),
             ]),
-            const SizedBox(height: 42),
-            Container(padding: EdgeInsets.all(narrow ? 25 : 48), decoration: BoxDecoration(
-              gradient: AppColors.headerGradient, borderRadius: BorderRadius.circular(30),
+            const SizedBox(height: 24),
+            Container(padding: EdgeInsets.all(narrow ? 20 : 36), decoration: BoxDecoration(
+              gradient: AppColors.headerGradient, borderRadius: BorderRadius.circular(18),
               border: Border.all(color: AppColors.gold.withValues(alpha: .4)),
-              boxShadow: [BoxShadow(color: AppColors.ink.withValues(alpha: .13), blurRadius: 32, offset: const Offset(0, 12))]),
+              boxShadow: [BoxShadow(color: AppColors.ink.withValues(alpha: .04), blurRadius: 10, offset: const Offset(0, 3))]),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Text('مَسَاحَةٌ لِلْمَعْرِفَةِ وَالْمُبَادَرَة', style: TextStyle(color: AppColors.goldSoft, fontSize: 14, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 14),
-                Text('أفكار اليوم،\nريادة الغد.', style: TextStyle(color: Colors.white, fontSize: narrow ? 36 : 52, height: 1.35, fontWeight: FontWeight.bold)),
+                Text('أفكار اليوم،\nريادة الغد.', style: TextStyle(color: Colors.white, fontSize: narrow ? 28 : 42, height: 1.35, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 12),
                 ConstrainedBox(constraints: const BoxConstraints(maxWidth: 650), child: const Text(
                   'نادي رواد الاقتصاد مساحة طلابية تجمع المهتمين بالاقتصاد وريادة الأعمال، لتبادل المعرفة وتطوير الأفكار والمشاركة في أنشطة النادي.',
-                  style: TextStyle(color: Colors.white70, fontSize: 18, height: 1.8))),
+                  style: TextStyle(color: Colors.white70, fontSize: 15, height: 1.65))),
                 const SizedBox(height: 25),
                 Wrap(spacing: 12, runSpacing: 12, children: [
                   FilledButton.icon(style: FilledButton.styleFrom(backgroundColor: AppColors.goldSoft, foregroundColor: AppColors.plum, padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16)),
@@ -55,8 +55,8 @@ class WelcomeScreen extends StatelessWidget {
                     onPressed: () => _login(context), icon: const Icon(Icons.login), label: const Text('تسجيل الدخول')),
                 ]),
               ])),
-            const SizedBox(height: 45),
-            const Text('نلتقي لنفكّر ونصنع الأثر', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: AppColors.ink)),
+            const SizedBox(height: 28),
+            const Text('نلتقي لنفكّر ونصنع الأثر', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.ink)),
             const Text('مجالات تجمع أعضاء النادي حول المعرفة والتعاون والمبادرة.', style: TextStyle(fontSize: 16, color: AppColors.muted)),
             const SizedBox(height: 18),
             LayoutBuilder(builder: (context, constraints) {

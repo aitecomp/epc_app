@@ -296,7 +296,7 @@ class _ClubFeedTabState extends State<ClubFeedTab> {
               children: [
                 if (widget.isLeader) ...[
                   PrimaryButton(
-                    label: 'نشر منشور نشاط جديد (صور متعددة / فيديو)',
+                    label: 'إضافة منشور',
                     icon: Icons.add_photo_alternate_outlined,
                     gold: true,
                     onPressed: _openComposer,
@@ -495,9 +495,8 @@ class _ClubFeedTabState extends State<ClubFeedTab> {
               duration: const Duration(milliseconds: 200),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
               decoration: BoxDecoration(
-                gradient: active ? AppColors.headerGradient : null,
-                color: active ? null : Colors.white.withValues(alpha: 0.85),
-                borderRadius: BorderRadius.circular(16),
+                color: active ? AppColors.purple : Colors.white,
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: active ? AppColors.purple : AppColors.line),
               ),
               child: Center(
@@ -583,7 +582,7 @@ class _ClubPostCardState extends State<_ClubPostCard> {
           '${item.url}${_imgRetry > 0 ? '?r=$_imgRetry' : ''}',
           key: ValueKey('${item.id}_$_imgRetry'),
           width: double.infinity,
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
           gaplessPlayback: true,
           loadingBuilder: (_, child, progress) {
             if (progress == null) return child;
@@ -632,17 +631,17 @@ class _ClubPostCardState extends State<_ClubPostCard> {
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+        filter: ImageFilter.blur(sigmaX: 0, sigmaY: 0),
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.90),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.95)),
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.line),
             boxShadow: [
               BoxShadow(
-                color: AppColors.plum.withValues(alpha: 0.045),
-                blurRadius: 16,
-                offset: const Offset(0, 6),
+                color: AppColors.plum.withValues(alpha: 0.025),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
               ),
             ],
           ),
@@ -773,7 +772,7 @@ class _ClubPostCardState extends State<_ClubPostCard> {
                                 _buildSingleMedia(media.first, imageItems, 0)
                               else
                                 SizedBox(
-                                  height: 300,
+                                  height: (MediaQuery.sizeOf(context).width - 48).clamp(240.0, 380.0),
                                   child: PageView.builder(
                                     itemCount: media.length,
                                     onPageChanged: (idx) => setState(() => _carouselIndex = idx),

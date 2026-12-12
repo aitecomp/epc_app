@@ -45,9 +45,9 @@ class GlassNavBar extends StatelessWidget {
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: AppColors.plum.withValues(alpha: 0.12),
-              blurRadius: 20,
-              offset: const Offset(0, 6),
+              color: AppColors.plum.withValues(alpha: 0.07),
+              blurRadius: 12,
+              offset: const Offset(0, 3),
             ),
           ],
         ),
@@ -113,17 +113,9 @@ class _NavButton extends StatelessWidget {
             vertical: 7,
           ),
           decoration: BoxDecoration(
-            gradient: active ? AppColors.headerGradient : null,
+            color: active ? AppColors.purple : Colors.transparent,
             borderRadius: BorderRadius.circular(18),
-            boxShadow: active
-                ? [
-                    BoxShadow(
-                      color: AppColors.purple.withValues(alpha: 0.25),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
-                    ),
-                  ]
-                : null,
+
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

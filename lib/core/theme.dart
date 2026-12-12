@@ -117,18 +117,18 @@ class SectionCard extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(18),
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+        filter: ImageFilter.blur(sigmaX: 0, sigmaY: 0),
         child: Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.88),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.95), width: 1.1),
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppColors.line),
             boxShadow: [
               BoxShadow(
-                color: AppColors.plum.withValues(alpha: 0.04),
-                blurRadius: 14,
-                offset: const Offset(0, 5),
+                color: AppColors.plum.withValues(alpha: 0.025),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
               ),
             ],
           ),
@@ -191,15 +191,8 @@ class PrimaryButton extends StatelessWidget {
       width: double.infinity,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          gradient: gold ? AppColors.goldGradient : AppColors.headerGradient,
-          borderRadius: BorderRadius.circular(14),
-          boxShadow: [
-            BoxShadow(
-              color: (gold ? AppColors.gold : AppColors.purple).withValues(alpha: 0.22),
-              blurRadius: 12,
-              offset: const Offset(0, 5),
-            ),
-          ],
+          color: gold ? AppColors.goldSoft : AppColors.purple,
+          borderRadius: BorderRadius.circular(12),
         ),
         child: ElevatedButton(
           onPressed: loading ? null : onPressed,
